@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <title>Булка дня — Капибулка</title>
+  <style>
+    * { box-sizing: border-box }
+    body {
+      margin: auto;
+      width: min(94%, 1020px);
+      background: #fff8e9;
+      color: #173f32;
+      font: 18px/1.45 "Segoe UI", sans-serif;
+      text-align: center;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 22px 0;
+      border-bottom: 1px solid #dcdac4;
+      font: bold 28px Georgia, serif;
+    }
+    h1, h2, p { margin: 0 }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.08; letter-spacing: -.04em }
+    h1 { font-size: clamp(44px, 8vw, 88px); margin: 32px 0 8px }
+    main > p { font-size: clamp(17px, 2.2vw, 22px) }
+    article {
+      display: grid;
+      grid-template-columns: 46% 1fr;
+      margin: 34px 0;
+      overflow: hidden;
+      background: #173f32;
+      color: #fff8e9;
+      border: 1px solid #ded9c3;
+      border-radius: 30px;
+      box-shadow: 0 7px 0 #eee6d0;
+      text-align: left;
+    }
+    .picture {
+      background: #ffdfa9;
+      display: grid;
+      place-items: center;
+    }
+    .picture svg { display: block; width: 100%; max-width: 470px }
+    .details { align-self: center; padding: clamp(26px, 4vw, 50px) }
+    h2 { font-size: clamp(32px, 4vw, 46px); text-wrap: balance }
+    .description { max-width: 32ch; margin: 16px 0 26px }
+    button {
+      padding: 16px 26px;
+      border: 0;
+      border-radius: 40px;
+      background: #ff8168;
+      color: #202e24;
+      font: bold 18px/1.3 "Segoe UI", sans-serif;
+      cursor: pointer;
+    }
+    button:hover { background: #ff937c }
+    button:focus-visible { outline: 3px solid #173f32; outline-offset: 4px }
+    article button:focus-visible { outline-color: #fff8e9 }
+    button:disabled { opacity: .7; cursor: wait }
+    article.selected { outline: 4px solid #ff8168 }
+    [role="status"]:not(:empty) { margin-top: 16px; font-size: 16px; font-weight: 600 }
+    #croissants { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px }
+    #croissants article { display: block; margin: 0 }
+    #croissants h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 22px }
+    #check { background: #dfead5; color: #173f32; margin-bottom: 12px }
+    #check:hover { background: #cadfbb }
+    ol {
+      display: flex;
+      justify-content: space-around;
+      gap: 16px;
+      list-style: none;
+      counter-reset: step;
+      padding: 0;
+      margin: 46px auto;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    li { counter-increment: step; display: flex; align-items: center; gap: 12px; text-align: left }
+    li::before {
+      content: counter(step);
+      flex: 0 0 38px;
+      line-height: 38px;
+      border-radius: 50%;
+      background: #dfead5;
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 20px;
+    }
+    footer { border-top: 1px solid #dcdac4; padding: 22px 0; color: #50665a; font-size: 15px }
+    @media (max-width: 760px) {
+      body { width: min(92%, 510px) }
+      article { grid-template-columns: 1fr; margin: 24px 0 }
+      #croissants { grid-template-columns: 1fr }
+      .picture svg { width: 80%; max-width: 330px }
+      .details { padding: 24px 20px }
+      button { width: 100%; padding-inline: 10px }
+      ol { flex-direction: column; width: fit-content; margin: 32px auto }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <svg width="48" height="40" viewBox="0 0 48 40" aria-hidden="true">
+      <g fill="#efa65b" stroke="currentColor" stroke-width="2.5">
+        <circle cx="11" cy="9" r="6"/>
+        <circle cx="37" cy="9" r="6"/>
+        <path d="M3 25Q4 6 24 6T45 25Q46 37 24 37T3 25Z"/>
+        <ellipse cx="24" cy="26" rx="10" ry="8" fill="#ffdb9e"/>
+        <path d="M12 18v4m24-4v4m-15 1h6m-3 0v5" stroke-linecap="round"/>
+      </g>
+    </svg>
+    Капибулка
+  </header>
+  <main>
+    <h1>Булка дня</h1>
+    <p>Каждый день — одна свежая булка</p>
+    <article>
+      <div class="picture">
+        <svg viewBox="0 0 460 350" role="img" aria-label="Румяная булочка в виде капибары с коричной спиралью на спинке">
+          <defs>
+            <linearGradient id="crust" x2="0" y2="1">
+              <stop stop-color="#ffce77"/>
+              <stop offset=".7" stop-color="#ed9545"/>
+              <stop offset="1" stop-color="#c66432"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="233" cy="278" rx="173" ry="34" fill="#edb87c"/>
+          <g stroke="#61351f" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+            <ellipse cx="230" cy="256" rx="184" ry="48" fill="#83ad88"/>
+            <ellipse cx="230" cy="248" rx="184" ry="46" fill="#e1edc9"/>
+            <ellipse cx="230" cy="249" rx="152" ry="30" fill="#adc798" stroke-width="3"/>
+            <path fill="url(#crust)" d="M129 202C127 114 196 70 274 82C347 90 388 151 374 221C367 257 322 266 244 263Q122 264 129 202Z"/>
+            <path fill="none" stroke="#98421e" stroke-width="12" d="M206 120C251 75 342 107 342 170C342 223 239 223 238 163C237 124 308 126 307 161Q305 181 277 167"/>
+            <path fill="none" stroke="#ffe0a2" stroke-width="7" d="M221 126C262 94 331 124 330 168C328 204 257 201 251 167"/>
+            <g fill="#da7839">
+              <circle cx="119" cy="122" r="21"/>
+              <circle cx="215" cy="117" r="22"/>
+            </g>
+            <path fill="url(#crust)" d="M243 219C270 163 225 108 164 112C110 114 104 147 84 171C56 205 74 251 125 257Q173 263 206 249"/>
+            <path fill="#ffcf89" d="M78 187Q104 154 134 184C160 213 135 246 100 238Q60 229 78 187Z"/>
+            <path fill="#513021" d="M90 190Q104 185 115 191Q113 203 103 203T90 190Z"/>
+            <path fill="none" d="M103 203v8q-8 9-14 3m14-3q7 9 14 2m25-45q10 10 21-1m-56-8 5 4"/>
+            <path stroke="#e47552" stroke-width="10" d="M164 188l13-2"/>
+            <path fill="#f3a955" d="M189 240C159 267 183 279 216 268Q236 262 228 242M305 244C277 269 299 278 332 265Q350 258 341 241"/>
+            <path stroke="#fff1cd" stroke-width="6" d="M146 137l7-2m15-3 4 1m105 101 5-2m-22-5 3 2m93-49 1-6"/>
+            <path fill="none" stroke="#fffdf0" stroke-width="7" d="M187 78c-20-19 18-21 1-43m36 28c-13-15 13-21 3-37"/>
+          </g>
+          <path fill="#fffdf0" d="M71 88q2 21 19 23-17 2-19 23-2-21-19-23 17-2 19-23M373 53q2 22 20 24-18 2-20 24-2-22-20-24 18-2 20-24M405 126l4 11 10 4-10 4-4 11-4-11-10-4 10-4Z"/>
+        </svg>
+      </div>
+      <div class="details">
+        <h2>Коричная капибара</h2>
+        <p class="description">Мягкая булочка с корицей и сахарной корочкой</p>
+        <button type="button" class="choose" disabled>Выбрать булку дня</button>
+        <button type="button" class="reset" hidden>Сбросить выбор</button>
+        <p role="status"></p>
+      </div>
+    </article>
+    <section id="croissants" aria-label="Круассаны"></section>
+    <ol>
+      <li>Прочитайте о булке</li>
+      <li>Нажмите кнопку выбора</li>
+      <li>Увидьте подтверждение</li>
+    </ol>
+  </main>
+  <footer>
+    <button type="button" id="check">Проверить пекарню</button>
+    <p id="status" role="status"></p>
+    <p>Это учебная страница. Выбор булки не создаёт заказ.</p>
+  </footer>
+  <script>
+    const featured = document.querySelector('article');
+    const croissants = document.getElementById('croissants');
+    const check = document.getElementById('check');
+    const statusMessage = document.getElementById('status');
+
+    async function request(url, options) {
+      const response = await fetch(url, options);
+      if (!response.ok) throw new Error(response.status);
+      return response.json();
+    }
+
+    async function changeChoice(card, reset) {
+      const buttons = document.querySelectorAll('article button');
+      buttons.forEach(button => button.disabled = true);
+      try {
+        const result = reset
+          ? await request('/api/reset', { method: 'POST' })
+          : await request('/api/selection', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ id: card.dataset.id })
+            });
+        for (const entry of document.querySelectorAll('article')) {
+          const selected = !reset && entry === card;
+          entry.classList.toggle('selected', selected);
+          entry.querySelector('.choose').hidden = selected;
+          entry.querySelector('.reset').hidden = !selected;
+          entry.querySelector('[role="status"]').textContent = selected ? result.message : '';
+        }
+      } catch {
+        card.querySelector('[role="status"]').textContent = 'Не удалось изменить выбор. Попробуйте ещё раз.';
+      } finally {
+        buttons.forEach(button => button.disabled = false);
+        card.querySelector('button:not([hidden])').focus();
+      }
+    }
+
+    async function loadMenu() {
+      const menu = await request('/api/menu');
+      for (const item of menu) {
+        let card = featured;
+        if (item.id !== 'cinnamon') {
+          card = document.createElement('article');
+          const details = featured.querySelector('.details').cloneNode(true);
+          details.querySelector('.description').remove();
+          details.querySelector('.choose').textContent = 'Выбрать круассан';
+          card.append(details);
+          croissants.append(card);
+        }
+        card.dataset.id = item.id;
+        card.querySelector('h2').textContent = item.name;
+        const choose = card.querySelector('.choose');
+        choose.disabled = false;
+        choose.setAttribute('aria-label', choose.textContent + ' «' + item.name + '»');
+        choose.addEventListener('click', () => changeChoice(card, false));
+        card.querySelector('.reset').addEventListener('click', () => changeChoice(card, true));
+      }
+    }
+
+    loadMenu().catch(() => {
+      featured.querySelector('[role="status"]').textContent = 'Меню недоступно. Обновите страницу.';
+    });
+
+    check.addEventListener('click', async () => {
+      check.disabled = true;
+      try {
+        const { time } = await request('/api/status');
+        statusMessage.textContent = 'Время сервера по UTC — ' + new Date(time).toLocaleString('ru-RU', { timeZone: 'UTC' });
+      } catch {
+        statusMessage.textContent = 'Пекарня не отвечает. Попробуйте ещё раз.';
+      } finally {
+        check.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
